@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAIN ARENA - Quiz Battle</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eaf5ff, #f4efff, #e8faff);
+    color: #263454;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: 900;
+    color: #5366d8;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #71809f;
+    margin-top: 8px;
+}
+
+.card {
+    background: rgba(255,255,255,0.94);
+    border: 1px solid #e1e8fa;
+    border-radius: 22px;
+    padding: 28px;
+    margin: 20px 0;
+    box-shadow: 0 12px 35px rgba(79, 103, 166, 0.10);
+}
+
+h2 {
+    color: #4559c8;
+    margin-bottom: 20px;
+}
+
+.roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.role {
+    background: linear-gradient(145deg, #f0f5ff, #f8f2ff);
+    border: 1px solid #e0e6ff;
+    border-radius: 18px;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.role span {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.role h3 {
+    color: #4658bb;
+    margin-bottom: 10px;
+}
+
+.role p {
+    color: #71809f;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #6276e8, #9870e8);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px 3px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px #aeb9ef;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce3f5;
+    border-radius: 11px;
+    background: #f8faff;
+    color: #263454;
+    font-size: 15px;
+    margin: 8px 0 16px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #7889ed;
+    box-shadow: 0 0 0 3px #e8eaff;
+}
+
+label {
+    font-weight: 600;
+    color: #53617f;
+}
+
+.hidden {
+    display: none;
+}
+
+.question {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 25px 0;
+    color: #35466e;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.answer {
+    min-height: 65px;
+    background: #edf1ff;
+    color: #4555a8;
+    border: 1px solid #dce3ff;
+    font-size: 17px;
+}
+
+.answer:hover {
+    background: #e0e6ff;
+}
+
+.answer.correct {
+    background: #d8f8e9;
+    color: #138452;
+    border-color: #9ae4c1;
+}
+
+.answer.wrong {
+    background: #ffe1e6;
+    color: #c13c59;
+    border-color: #ffc2cd;
+}
+
+.timer {
+    font-size: 27px;
+    color: #e29b32;
+    font-weight: 800;
+}
+
+.score {
+    font-size: 23px;
+    color: #299c7c;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.small {
+    color: #8994ae;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+td, th {
+    padding: 14px;
+    border-bottom: 1px solid #e5eaf5;
+    text-align: left;
+}
+
+th {
+    color: #596bd1;
+    background: #f2f4ff;
+}
+
+#feedback {
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+.code-box {
+    background: #edf2ff;
+    padding: 18px;
+    border-radius: 13px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.code-number {
+    font-size: 28px;
+    font-weight: 900;
+    color: #5868d8;
+    letter-spacing: 5px;
+}
+
+@media(max-width:650px) {
+    .roles, .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">⚡ BRAIN ARENA</div>
+    <p>Bilimingni sinab ko‘r. G‘alaba sari harakat qil!</p>
+</header>
+
+<section class="card" id="home">
+    <h2>O‘yinga xush kelibsiz!</h2>
+
+    <div class="roles">
+        <div class="role">
+            <span>👨‍🏫</span>
+            <h3>O‘qituvchi</h3>
+            <p>Test yaratish va o‘yinni boshqarish</p>
+            <button onclick="teacherLogin()">O‘qituvchi kabineti</button>
+        </div>
+
+        <div class="role">
+            <span>🎓</span>
+            <h3>O‘quvchi</h3>
+            <p>O‘yin kodini kiritib bellashuvga qo‘shilish</p>
+            <button onclick="studentMode()">O‘yinga kirish</button>
+        </div>
+    </div>
+</section>
+
+<section class="card hidden" id="login">
+    <h2>🔐 O‘qituvchi kabineti</h2>
+
+    <label>Login</label>
+    <input id="loginName" placeholder="Loginni kiriting">
+
+    <label>Parol</label>
+    <input id="loginPassword" type="password" placeholder="Parolni kiriting">
+
+    <button onclick="checkLogin()">Kirish</button>
+    <button onclick="goHome()">Orqaga</button>
+
+    <p class="small">Demo login: teacher | Demo parol: 12345</p>
+</section>
+
+<section class="card hidden" id="teacher">
+    <h2>🛠 O‘qituvchi boshqaruv paneli</h2>
+
+    <div class="code-box">
+        <p>O‘yin kodi</p>
+        <div class="code-number" id="gameCode">000000</div>
+    </div>
+
+    <label>Savol matni</label>
+    <input id="questionInput" placeholder="Savolni kiriting">
+
+    <label>1-javob</label>
+    <input id="a1" placeholder="Birinchi javob">
+
+    <label>2-javob</label>
+    <input id="a2" placeholder="Ikkinchi javob">
+
+    <label>3-javob</label>
+    <input id="a3" placeholder="Uchinchi javob">
+
+    <label>4-javob</label>
+    <input id="a4" placeholder="To‘rtinchi javob">
+
+    <label>To‘g‘ri javob</label>
+    <select id="correct">
+        <option value="0">1-javob</option>
+        <option value="1">2-javob</option>
+        <option value="2">3-javob</option>
+        <option value="3">4-javob</option>
+    </select>
+
+    <button onclick="addQuestion()">＋ Savol qo‘shish</button>
+    <button onclick="startGame()">▶ O‘yinni boshlash</button>
+    <button onclick="logout()">Chiqish</button>
+
+    <p class="small" id="questionCount"></p>
+    <div id="questionList"></div>
+</section>
+
+<section class="card hidden" id="student">
+    <h2>🎮 O‘quvchi kirish oynasi</h2>
+
+    <label>Ismingiz</label>
+    <input id="playerName" placeholder="Ismingizni kiriting">
+
+    <label>O‘yin kodi</label>
+    <input id="enteredCode" placeholder="6 xonali kod">
+
+    <button onclick="joinGame()">O‘yinga qo‘shilish</button>
+    <button onclick="goHome()">Orqaga</button>
+</section>
+
+<section class="card hidden" id="game">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+        <span class="timer" id="timer">⏱ 20</span>
+        <span class="score" id="score">⭐ Ball: 0</span>
+    </div>
+
+    <p class="small" id="progress"></p>
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+    <p id="feedback"></p>
+</section>
+
+<section class="card hidden" id="result">
+    <h2>🏆 O‘yin yakunlandi!</h2>
+    <h3 id="resultName"></h3>
+    <div class="score" id="finalScore"></div>
+    <p id="resultMessage"></p>
+
+    <h2 style="margin-top:25px">📊 Ishtirokchilar reytingi</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>O‘rin</th>
+                <th>Ism</th>
+                <th>Ball</th>
+            </tr>
+        </thead>
+        <tbody id="ranking"></tbody>
+    </table>
+
+    <button onclick="restart()">Qayta boshlash</button>
+    <button onclick="goHome()">Bosh sahifa</button>
+</section>
+
+</div>
+
+<script>
+let questions = [
+    {
+        q: "Kompyuterning asosiy hisoblash qurilmasi qaysi?",
+        a: ["Monitor", "Protsessor", "Klaviatura", "Printer"],
+        c: 1
+    },
+    {
+        q: "HTML nimani anglatadi?",
+        a: ["Dasturlash tili", "Belgilash tili", "Operatsion tizim", "Antivirus"],
+        c: 1
+    },
+    {
+        q: "Kompyuterning vaqtinchalik xotirasi qaysi?",
+        a: ["ROM", "SSD", "RAM", "DVD"],
+        c: 2
+    }
+];
+
+let current = 0;
+let points = 0;
+let time = 20;
+let timerInterval;
+let player = "";
+let answered = false;
+let history = [];
+let gameCode = String(Math.floor(100000 + Math.random() * 900000));
+let gameStarted = false;
+
+function show(id) {
+    ["home","login","teacher","student","game","result"].forEach(x => {
+        document.getElementById(x).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function goHome() {
+    clearInterval(timerInterval);
+    show("home");
+}
+
+function teacherLogin() {
+    show("login");
+}
+
+function checkLogin() {
+    let login = document.getElementById("loginName").value;
+    let password = document.getElementById("loginPassword").value;
+
+    if (login === "teacher" && password === "12345") {
+        show("teacher");
+        document.getElementById("gameCode").innerText = gameCode;
+        updateQuestionList();
+    } else {
+        alert("Login yoki parol noto‘g‘ri!");
+    }
+}
+
+function logout() {
+    show("home");
+}
+
+function studentMode() {
+    show("student");
+}
+
+function addQuestion() {
+    let q = document.getElementById("questionInput").value.trim();
+
+    let answers = [
+        document.getElementById("a1").value.trim(),
+        document.getElementById("a2").value.trim(),
+        document.getElementById("a3").value.trim(),
+        document.getElementById("a4").value.trim()
+    ];
+
+    let correct = Number(document.getElementById("correct").value);
+
+    if (!q || answers.some(x => !x)) {
+        alert("Barcha maydonlarni to‘ldiring!");
+        return;
+    }
+
+    if (gameStarted) {
+        alert("O‘yin boshlangan. Yangi savol qo‘shish uchun qayta boshlang.");
+        return;
+    }
+
+    questions.push({q, a: answers, c: correct});
+
+    document.getElementById("questionInput").value = "";
+    ["a1","a2","a3","a4"].forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    updateQuestionList();
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, ch => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[ch]);
+}
+
+function updateQuestionList() {
+    document.getElementById("questionCount").innerText =
+        "Jami savollar: " + questions.length;
+
+    document.getElementById("questionList").innerHTML =
+        questions.map((q,i) =>
+            `<p style="padding:10px;border-bottom:1px solid #e5eaf5">
+            ${i+1}. ${escapeHTML(q.q)}</p>`
+        ).join("");
+}
+
+function startGame() {
+    if (questions.length === 0) {
+        alert("Avval savol qo‘shing!");
+        return;
+    }
+
+    gameCode = String(Math.floor(100000 + Math.random() * 900000));
+    document.getElementById("gameCode").innerText = gameCode;
+
+    gameStarted = true;
+    player = "O‘qituvchi";
+    current = 0;
+    points = 0;
+
+    show("game");
+    loadQuestion();
+}
+
+function joinGame() {
+    let name = document.getElementById("playerName").value.trim();
+    let code = document.getElementById("enteredCode").value.trim();
+
+    if (!name || !code) {
+        alert("Ism va o‘yin kodini kiriting!");
+        return;
+    }
+
+    if (code !== gameCode || !gameStarted) {
+        alert("O‘yin kodi noto‘g‘ri yoki o‘yin hali boshlanmagan!");
+        return;
+    }
+
+    player = name;
+    current = 0;
+    points = 0;
+
+    show("game");
+    loadQuestion();
+}
+
+function loadQuestion() {
+    clearInterval(timerInterval);
+
+    if (current >= questions.length) {
+        finishGame();
+        return;
+    }
+
+    answered = false;
+    time = 20;
+
+    let q = questions[current];
+
+    document.getElementById("questionText").innerText = q.q;
+    document.getElementById("timer").innerText = "⏱ " + time;
+    document.getElementById("score").innerText = "⭐ Ball: " + points;
+    document.getElementById("progress").innerText =
+        "Savol " + (current+1) + " / " + questions.length;
+
+    document.getElementById("feedback").innerText = "";
+
+    let answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((answer,i) => {
+        let btn = document.createElement("button");
+        btn.className = "answer";
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(i,btn);
+        answers.appendChild(btn);
+    });
+
+    timerInterval = setInterval(() => {
+        time--;
+        document.getElementById("timer").innerText = "⏱ " + time;
+
+        if (time <= 0) {
+            clearInterval(timerInterval);
+
+            if (!answered) {
+                answered = true;
+                revealAnswer();
+                document.getElementById("feedback").innerText =
+                    "⏰ Vaqt tugadi!";
+                setTimeout(nextQuestion,1500);
+            }
+        }
+    },1000);
+}
+
+function checkAnswer(index,btn) {
+    if (answered) return;
+
+    answered = true;
+    clearInterval(timerInterval);
+
+    let correct = questions[current].c;
+
+    if (index === correct) {
+        points += 10;
+        btn.classList.add("correct");
+        document.getElementById("feedback").innerText =
+            "🎉 To‘g‘ri javob! +10 ball";
+    } else {
+        btn.classList.add("wrong");
+        document.getElementById("feedback").innerText =
+            "❌ Noto‘g‘ri javob!";
+    }
+
+    document.getElementById("score").innerText = "⭐ Ball: " + points;
+
+    revealAnswer();
+    setTimeout(nextQuestion,1500);
+}
+
+function revealAnswer() {
+    let correct = questions[current].c;
+    let buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach((btn,i) => {
+        btn.disabled = true;
+        if (i === correct) btn.classList.add("correct");
+    });
+}
+
+function nextQuestion() {
+    current++;
+    loadQuestion();
+}
+
+function finishGame() {
+    clearInterval(timerInterval);
+    gameStarted = false;
+    show("result");
+
+    document.getElementById("resultName").innerText =
+        "Ishtirokchi: " + player;
+
+    document.getElementById("finalScore").innerText =
+        "⭐ " + points + " ball";
+
+    let percent = Math.round(points / (questions.length * 10) * 100);
+
+    document.getElementById("resultMessage").innerText =
+        "To‘g‘ri javoblar bo‘yicha natija: " + percent + "%";
+
+    history.push({name: player, score: points});
+
+    let sorted = [...history].sort((a,b) => b.score-a.score);
+
+    document.getElementById("ranking").innerHTML =
+        sorted.map((p,i) =>
+            `<tr>
+                <td>${i+1}</td>
+                <td>${escapeHTML(p.name)}</td>
+                <td>${p.score}</td>
+            </tr>`
+        ).join("");
+}
+
+function restart() {
+    current = 0;
+    points = 0;
+    gameStarted = false;
+    gameCode = String(Math.floor(100000 + Math.random() * 900000));
+    show("home");
+}
+</script>
+
+</body>
+</html>
